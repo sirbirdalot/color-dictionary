@@ -1,0 +1,287 @@
+<!doctype html>
+<meta name="theme-color" content="#080b12">
+<link rel="manifest" href="./app.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width, initial-scale=1">
+<title>A Dictionary of Color Combinations</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#242320;font:16px Arial,sans-serif}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px 4vw}
+h1{font:normal clamp(23px,3vw,44px) Georgia;margin:0;letter-spacing:-.04em}
+nav{position:sticky;top:0;background:#faf9f5;border-block:1px solid #ccc9bf;padding-block:12px;justify-content:center;z-index:1}
+button,select,input{font:inherit;color:inherit;background:transparent;border:1px solid #c8c6bd;border-radius:24px;padding:8px 15px;cursor:pointer}
+input{cursor:text;width:min(240px,90vw)}button:hover,button.active{background:#242320;color:white}
+main{text-align:center;padding:0 4vw 60px}section{margin:60px auto 110px;scroll-margin-top:155px}
+h2{font:normal 26px Georgia;margin:0 0 24px}.row{display:flex;justify-content:center}
+article{width:min(23vw,320px);min-width:0;font-size:14px;overflow-wrap:anywhere}
+.tile{display:block;width:100%;aspect-ratio:1;border:0;border-radius:0;margin-bottom:16px}
+strong{display:block;font-weight:500;font-size:17px}
+.link{border:0;padding:6px;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+code{display:block;margin:8px auto;color:#595750}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:22px 14px;margin-top:30px}
+.preview{border:0;padding:0;border-radius:0;font:14px monospace}
+.preview span{display:flex;height:90px;margin-bottom:8px}i{flex:1}
+footer{border-top:1px solid #ccc9bf;font-size:14px}a{color:inherit}
+dialog{border:1px solid #aaa;width:min(480px,95vw);line-height:1.55}
+#status{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:white;padding:12px 20px;border-radius:30px}#status:empty{display:none}
+@media(max-width:700px){nav{gap:6px;font-size:14px}input{width:100%}button,select{padding:7px 10px}strong{font-size:14px}code{font-size:11px}section{margin:40px auto 65px}}
+:root{color-scheme:dark;--cyan:#2ccaed;--panel:#212631;--ink:#080b12}
+body{background:var(--ink);color:white;font-family:"Open Sans","Segoe UI",sans-serif}
+header{background:linear-gradient(112deg,#212631,#101521);padding-block:32px;border-top:4px solid var(--cyan)}
+h1,h2,button,select{font-family:Poppins,"Segoe UI",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.045em}
+h1{font-size:clamp(22px,3vw,42px);line-height:1.15;letter-spacing:-.02em}
+h1:before{content:"";display:inline-block;width:.18em;height:.8em;margin-right:.38em;transform:skew(-16deg);background:var(--cyan)}
+nav,dialog{background:var(--panel);border-color:#394356}
+button,select,input{border-radius:2px;border-color:#53617a;background:#151b27}
+button,select{font-size:13px;min-height:38px}
+input{height:38px}input::placeholder,code,footer,header span{color:#c4cede}
+button:hover,button.active,#indexBtn,#status{background:var(--cyan);color:var(--ink);border-color:var(--cyan)}
+#indexBtn:hover{background:white}
+:focus-visible{outline:2px solid white;outline-offset:3px}
+h2{font-size:20px;letter-spacing:.08em}
+h2:after{content:"";display:block;width:40px;height:3px;background:var(--cyan);margin:14px auto 0}
+article{background:var(--panel);padding-bottom:10px}
+.link,a,small{color:var(--cyan)}
+.link{background:none;text-decoration:none;font-size:12px}
+.tile:hover,.preview:hover span{box-shadow:inset 0 0 0 3px white}
+.preview{background:var(--panel);padding-bottom:9px}
+footer{border-color:#394356}
+dialog::backdrop{background:#080b12cc}
+@media(max-width:700px){header{padding-block:16px}nav button,select{font-size:11px;padding:5px 7px}.link{font-size:10px}h2{font-size:16px}}
+.workspace{display:grid;grid-template-columns:260px minmax(0,1fr)}
+aside{position:sticky;top:0;align-self:start;height:100dvh;background:var(--panel);display:flex;flex-direction:column;border-right:1px solid #394356}
+nav{position:static;display:grid;grid-template-columns:1fr 1fr;padding:18px 16px;gap:9px}
+nav input,nav select{width:100%;min-width:0}
+nav input,nav small{grid-column:1/-1}
+nav select{padding-inline:6px;font-size:12px}
+nav small{padding-top:8px}
+#browse{overflow:auto;padding:8px;scrollbar-color:#5a6785 transparent}
+#browse button{display:flex;align-items:center;width:100%;background:transparent;border:1px solid transparent;padding:6px 9px;color:#c4cede;font:13px monospace;gap:12px}
+#browse span{display:flex;flex:1;height:24px}
+#browse button:hover,#browse button[aria-current]{background:#151b27;border-color:var(--cyan);color:white}
+#toggle{display:none}
+section{scroll-margin-top:32px}
+article{width:min(25%,320px)}
+@media(max-width:850px){
+ .workspace{display:block}
+ aside{height:auto;max-height:85dvh;z-index:2}
+ #toggle{display:block;color:var(--cyan);text-align:left}
+ aside:not(.open) #browse{display:none}
+ nav{display:flex;padding:8px;gap:6px}
+ nav input{width:100%}
+ nav select{width:auto}
+ section{scroll-margin-top:185px}
+}
+#favourites,#layout{font-size:11px;padding:5px}
+#favourites[aria-pressed=true]{background:var(--cyan);color:var(--ink)}
+.star{padding:0;width:36px;min-height:32px;background:transparent;border:0;color:#c4cede;font:24px/1 Arial;vertical-align:middle}
+.star[aria-pressed=true],.star:hover{color:#ffda95;background:transparent}
+.card{position:relative;background:var(--panel)}
+.card .preview{width:100%}
+.card .star{position:absolute;bottom:0;right:0}
+.top .workspace{display:block}
+.top aside{height:auto;z-index:2;max-height:none}
+.top #browse,.top #toggle{display:none}
+.top nav{display:flex;padding:10px;gap:7px}
+.top nav input{width:min(230px,100%)}
+.top nav select{width:auto}
+.top nav small{padding:0}
+.top section{scroll-margin-top:145px}
+@media(max-width:850px){
+ nav small,.top nav small{display:none}
+ .top nav input{width:100%}
+ section,.top section{scroll-margin-top:215px}
+}
+#transfer button{margin:5px 0;min-height:44px}
+#transfer{background:#212631;color:white}
+#offline{display:block;color:var(--cyan);font-size:13px;margin-top:8px}
+@media(max-width:600px){
+ header{padding:16px}
+ header span{font-size:13px}
+ .star{width:44px;height:44px}
+ .link{min-height:44px}
+ .card .star{background:#151b27;top:0;right:0}
+ nav button,nav select{min-height:40px}
+}
+</style>
+<header><h1>A Dictionary of Color Combinations</h1><span>Sanzo Wada &nbsp; <button id="manage">Transfer</button> <button onclick="about.showModal()">About</button><small id="offline" role="status"></small></span></header>
+<dialog id="transfer">
+<h2>Transfer favourites</h2>
+<p>Export a JSON file and send it to your other device. Importing adds new favourites and keeps existing ones.</p>
+<button id="exportBtn">Export favourites</button>
+<button id="importBtn">Import favourites</button>
+<input hidden type="file" id="filePick" accept=".json,application/json">
+<p id="report" role="status"></p>
+<form method="dialog"><button>Close</button></form>
+</dialog>
+<div class="workspace">
+<aside aria-label="Browse combinations">
+<nav>
+<input id="query" type="search" placeholder="Color, hex or palette number" aria-label="Search">
+<select id="size" aria-label="Palette size"><option value="">All sizes</option><option value="2">2 colors</option><option value="3">3 colors</option><option value="4">4 colors</option></select>
+<select id="format" aria-label="Color format"><option>Hex</option><option>RGB</option><option>CMYK</option></select>
+<button id="indexBtn">Index</button><button id="reset">Reset</button>
+<button id="favourites" aria-pressed="false">★ Favourites</button>
+<button id="layout">Top bar</button><small id="count"></small>
+</nav>
+<button id="toggle" aria-expanded="false" aria-controls="browse">Browse palettes ▾</button>
+<div id="browse"></div>
+</aside>
+<main></main>
+</div>
+<footer><span>Sanzo Wada · Offline edition</span><a href="#">Back to top ↑</a></footer>
+<dialog id="about"><h2>About this edition</h2>
+<p>An independent offline reference to Sanzo Wada’s collection. Based on <a href="https://www.dictionaryofcolorcombinations.com/">Ben Elwyn’s web edition</a> and <a href="https://github.com/mattdesl/dictionary-of-colour-combinations">Matt DesLauriers’ color data</a>.</p>
+<p>Click a swatch to copy its value. Related shows every combination containing that color. Use the index to jump to a palette.</p>
+<p>To customize, back up data.js and edit it in a text editor. Each palette lists color hex codes in display order. Add new colors to the colors list with matching RGB and CMYK values. Save and reload this page. Layout and behavior live in index.html.</p>
+<p>Stars and layout are saved in this browser for this file. Keep the same file location and browser profile to retain them. Reset clears filters without deleting stars.</p>
+<button onclick="about.close()">Close</button></dialog>
+<div id="status" role="status"></div>
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s), q=$('#query'), size=$('#size'), fmt=$('#format'), main=$('main'), idx=$('#indexBtn')
+const lookup=new Map(colors.map(c=>[c.hex,c]))
+const browse=$('#browse'),toggle=$('#toggle')
+function expand(open){
+ $('aside').classList.toggle('open',open)
+ toggle.setAttribute('aria-expanded',open)
+ toggle.textContent=open?'Close palettes ▴':'Browse palettes ▾'
+}
+toggle.onclick=()=>expand(!$('aside').classList.contains('open'))
+let grid=false,timer
+const fav=$('#favourites'),layout=$('#layout')
+let only=false, stars=new Set()
+const report=$('#report'),picker=$('#filePick')
+$('#manage').onclick=()=>{
+ report.textContent=stars.size+' saved on this device'
+ $('#transfer').showModal()
+}
+$('#exportBtn').onclick=()=>{
+ const a=document.createElement('a')
+ const json=JSON.stringify({version:1,favourites:[...stars].sort((a,b)=>a-b)},null,2)
+ a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}))
+ a.download='wada-favourites.json'
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+$('#importBtn').onclick=()=>picker.click()
+picker.onchange=async()=>{
+ const file=picker.files[0]
+ if(!file)return
+ picker.value=''
+ try{
+  if(file.size>100000)throw Error()
+  const {version,favourites}=JSON.parse(await file.text())
+  if(version!==1||!Array.isArray(favourites)||!favourites.every(n=>Number.isInteger(n)&&n>=1&&n<=palettes.length))throw Error()
+  const merged=new Set([...stars,...favourites])
+  const added=merged.size-stars.size
+  try{localStorage.setItem('wada.stars',JSON.stringify([...merged]))}
+  catch{report.textContent='Storage unavailable. No changes made.';return}
+  stars=merged
+  render()
+  report.textContent=added+' added · '+stars.size+' saved on this device'
+ }catch{report.textContent='Invalid favourites file. Choose a JSON export from this dictionary.'}
+}
+if(location.protocol!=='file:'){
+ const info=$('#offline')
+ info.textContent='Preparing offline access…'
+ async function prepare(){
+  try{
+   const reg=await navigator.serviceWorker.register('./sw.js')
+   await navigator.serviceWorker.ready
+   info.textContent='Ready offline'
+  }catch{info.textContent='Offline setup unavailable'}
+ }
+ prepare()
+}
+function save(key,value){
+ try{localStorage.setItem('wada.'+key,JSON.stringify(value))}
+ catch{clearTimeout(timer);$('#status').textContent='Storage unavailable. Changes last for this session only.'}
+}
+function setLayout(top){
+ expand(false)
+ document.body.classList.toggle('top',top)
+ layout.textContent=top?'Sidebar':'Top bar'
+}
+try{
+ stars=new Set(JSON.parse(localStorage.getItem('wada.stars')||'[]'))
+ setLayout(localStorage.getItem('wada.top')==='true')
+}catch{}
+layout.onclick=()=>{
+ const top=!document.body.classList.contains('top')
+ setLayout(top)
+ save('top',top)
+}
+fav.onclick=()=>{only=!only;expand(false);refresh()}
+function star(n){
+ return '<button class="star" data-star="'+n+'" aria-label="Favourite combination '+n+'" aria-pressed="'+stars.has(n)+'">'+(stars.has(n)?'★':'☆')+'</button>'
+}
+function value(c){
+ return fmt.value==='Hex'?c.hex:fmt.value==='RGB'?'rgb('+c.rgb.join(', ')+')':c.cmyk.join('% ')+'%'
+}
+async function copy(hex){
+ const v=value(lookup.get(hex))
+ try{await navigator.clipboard.writeText(v)}
+ catch{prompt('Copy this color',v);return}
+ $('#status').textContent='Copied '+v
+ clearTimeout(timer)
+ timer=setTimeout(()=>$('#status').textContent='',1700)
+}
+function render(){
+ const term=q.value.trim().toLowerCase()
+ const rows=[]
+ main.className=grid?'grid':''
+ idx.textContent=grid?'List':'Index'
+ main.innerHTML=palettes.map((p,i)=>{
+ const n=i+1
+ if(only&&!stars.has(n))return ''
+ if(size.value && p.length!==Number(size.value))return ''
+ if(term && term!==String(n) && term!=='#'+n && !p.some(h=>h===term || h.slice(1)===term || (!/^#?\d+$/.test(term) && (lookup.get(h).name.toLowerCase().includes(term)||h.includes(term)))))return ''
+ rows.push('<button data-jump="'+n+'" aria-label="Combination '+n+'">#'+String(n).padStart(3,'0')+'<span>'+p.map(h=>'<i style="background:'+h+'"></i>').join('')+'</span></button>')
+ if(grid)return '<div class="card"><button class="preview" data-jump="'+n+'"><span>'+p.map(h=>'<i style="background:'+h+'"></i>').join('')+'</span>#'+n+'</button>'+star(n)+'</div>'
+ return '<section id="combination-'+n+'"><h2>Combination #'+n+' '+star(n)+'</h2><div class="row">'+p.map(h=>{
+ const c=lookup.get(h)
+ return '<article><button class="tile" data-copy="'+h+'" style="background:'+h+'" aria-label="Copy '+c.name+'"></button><strong>'+c.name+'</strong><code>'+value(c)+'</code><button class="link" data-copy="'+h+'">Copy</button><button class="link" data-related="'+h+'">Related</button></article>'
+ }).join('')+'</div></section>'
+ }).join('')||'<p>No combinations found. Try another color or reset the filters.</p>'
+ browse.innerHTML=rows.join('')
+ fav.setAttribute('aria-pressed',only)
+ if(only&&!stars.size)main.innerHTML='<p>No favourites yet. Turn off Favourites and click ☆ beside a combination to save it.</p>'
+ $('#count').textContent=rows.length+' / '+palettes.length+' palettes'
+}
+function refresh(){history.replaceState(null,'','#');render();browse.scrollTop=0;scrollTo(0,0)}
+q.oninput=size.onchange=refresh
+fmt.onchange=render
+idx.onclick=()=>{grid=!grid;refresh()}
+$('#reset').onclick=()=>{q.value=size.value='';grid=only=false;refresh()}
+browse.onclick=main.onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ if(b.dataset.star){
+  const n=Number(b.dataset.star)
+  if(stars.has(n))stars.delete(n)
+  else stars.add(n)
+  save('stars',[...stars])
+  if(only)render()
+  else{
+   b.textContent=stars.has(n)?'★':'☆'
+   b.setAttribute('aria-pressed',stars.has(n))
+  }
+  return
+ }
+ const {copy:h,related,jump}=b.dataset
+ if(h)copy(h)
+ if(related){q.value=related;size.value='';refresh()}
+ if(jump){
+  if(grid){grid=false;render()}
+  expand(false)
+  browse.querySelector('[aria-current]')?.removeAttribute('aria-current')
+  browse.querySelector('[data-jump="'+jump+'"]').setAttribute('aria-current','true')
+  location.hash='combination-'+jump
+  document.getElementById(location.hash.slice(1)).scrollIntoView()
+ }
+}
+render()
+</script>
+
